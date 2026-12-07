@@ -4,360 +4,721 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santhiago Figueiredo | Desenvolvedor em formação</title>
+  <meta name="description"
+    content="Portfólio de Santhiago Figueiredo, estudante de Análise e Desenvolvimento de Sistemas. Projetos web, como o Combinado! e a LIGO!, e busca por estágio em desenvolvimento.">
+  <meta name="theme-color" content="#f5f6f9">
+
+  <!-- Se o JavaScript estiver ligado, marcamos a página com a classe "js".
+       O CSS só esconde os blocos animados quando essa classe existe:
+       sem JavaScript, todo o conteúdo aparece normalmente. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Tema claro/escuro: usa a escolha salva ou a preferência do sistema.
+       Roda antes da página aparecer, para não piscar. -->
+  <script>
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('tema'); } catch (e) { }
+      if (tema !== 'claro' && tema !== 'escuro') {
+        tema = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      }
+      document.documentElement.dataset.tema = tema;
+    })();
+  </script>
+
+  <!-- Fontes: Manrope (textos e títulos) e JetBrains Mono (rótulos pequenos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/reset.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <title>Santi | Portfólio</title>
 </head>
 
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="menu">
-    <a href="#inicio" class="menu-logo">Santhiago</a>
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="#inicio" class="marca" aria-label="Santhiago Figueiredo, voltar ao início">
+        <span class="marca-nome">Santhiago Figueiredo</span>
+      </a>
 
-    <nav class="menu-links">
-      <a href="#inicio">Início</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#tecnologias">Tecnologias</a>
-      <a href="#contato">Contato</a>
-      <a href="historia.html">Sobre mim</a>
-    </nav>
+
+      <nav id="menu" class="menu" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#contato" class="menu-destaque">Contato</a>
+      </nav>
+
+      <div class="cabecalho-acoes">
+        <button class="tema-botao" type="button" aria-pressed="false" aria-label="Modo escuro">
+          <svg class="icone icone-lua" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="icone icone-sol" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-botao-linhas" aria-hidden="true"></span>
+          <span class="sr-only">Abrir menu</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <main id="conteudo">
 
-    <section id="inicio" class="topo">
-      <img src="assets/images/foto-perfil.png" alt="Foto de Santhiago" class="topo-foto">
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grade">
 
-      <div class="topo-texto">
-        <h1>Olá mundo, eu sou o <span class="nome">Santhiago</span>!</h1>
-        <p class="topo-subtitulo">Estudante de Análise e Desenvolvimento de Sistemas</p>
+        <div class="hero-texto">
+          <p class="rotulo hero-rotulo">
+            <span class="ponto-status" aria-hidden="true"></span>
+            Disponível para estágio em desenvolvimento
+          </p>
 
-        <div class="topo-resumo">
-          <p><strong>Foco:</strong> Front-end & Back-end (Python/JavaScript)</p>
-          <p><strong>Busco:</strong> meu primeiro estágio ou vaga júnior em desenvolvimento, em Belo Horizonte ou
-            remoto.</p>
+          <h1 class="hero-titulo">Olá, sou <span class="destaque-texto">Santhiago</span>.</h1>
+
+          <p class="hero-lead">
+            Desenvolvedor em formação, interessado em criar aplicações web que resolvem problemas reais.
+          </p>
+
+          <p class="hero-apoio">
+            Estudante de Análise e Desenvolvimento de Sistemas, com foco em desenvolvimento web e construção de
+            produtos digitais.
+          </p>
+
+          <div class="hero-acoes">
+            <a href="#projetos" class="botao botao-principal">
+              Conhecer projetos
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
+            <a href="assets/docs/curriculo-santhiago-figueiredo.pdf" class="botao botao-secundario" download>
+              Baixar currículo
+              <span class="botao-detalhe">PDF</span>
+            </a>
+          </div>
+
+          <ul class="hero-links" aria-label="Redes e contato">
+            <li>
+              <a href="https://github.com/santisantos13" target="_blank" rel="noopener noreferrer">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/santsantos" target="_blank" rel="noopener noreferrer">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="mailto:santiagosantos2021@gmail.com">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+                E-mail
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <ul class="topo-habilidades">
-          <li>Python</li>
-          <li>JavaScript</li>
-          <li>Java</li>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>IA generativa</li>
-        </ul>
-
-        <div class="topo-botoes">
-          <a href="https://github.com/santisantos13" class="topo-botao" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/santsantos" class="topo-botao" target="_blank"
-            rel="noopener">LinkedIn</a>
-          <a href="mailto:santiagosantos2021@gmail.com" class="topo-botao">E-mail</a>
-          <a href="historia.html" class="topo-botao">Sobre mim</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJETOS -->
-    <section id="projetos" class="projetos">
-      <h2 class="titulo-projetos revelar">Projetos</h2>
-
-
-
-      <div class="revelar">
-        <article class="projeto com-demo destaque">
-          <div class="projeto-texto">
-            <span class="selo"><strong>DESTAQUE</strong></span>
-            <h3>Combinado! - Agendamento online 📅</h3>
-            <p>Plataforma de agendamento que está no ar e é vendida por assinatura para barbearias, salões e
-              estúdios. Cada negócio tem sua própria página: o cliente agenda em 4 passos, sem cadastro, e pode
-              cancelar pelo link. O dono gerencia agenda, serviços, folgas e faltas em um painel que pode ser
-              instalado no celular e avisa quando chega um novo agendamento. É a evolução do sistema da Brahiers.
-              Fiz com bastante apoio de IA generativa. Minha parte foi definir o produto e as regras de negócio,
-              organizar o banco no Supabase e testar e revisar cada etapa.</p>
-          </div>
-
-          <ul class="tecnologias">
-            <li>JavaScript</li>
-            <li>HTML5</li>
-            <li>CSS</li>
-            <li>Supabase</li>
-            <li>SQL</li>
-            <li>PWA</li>
-            <li>IA generativa</li>
-          </ul>
-
-          <div class="projeto-links">
-            <a class="botao" href="https://combinado.dev.br" target="_blank"
-              rel="noopener noreferrer">Ver site</a>
-          </div>
-
-          <a class="botao sem-seta" href="https://combinado.dev.br/?b=demo" target="_blank"
-            rel="noopener noreferrer">Ver demo</a>
-        </article>
-      </div>
-
-      <div class="revelar">
-        <article class="projeto com-demo destaque">
-          <div class="projeto-texto">
-            <span class="selo"><strong>DESTAQUE</strong></span>
-            <h3>Ligo! - DEMO</h3>
-            <p>Um marketplace de serviços que conecta clientes a profissionais, desenvolvido com HTML, CSS e JavaScript,
-              com foco em experiência do usuário, responsividade e intermediação de serviços.</p>
-          </div>
-
-          <ul class="tecnologias">
-            <li>JavaScript</li>
-            <li>HTML5</li>
-            <li>CSS</li>
-            <li>IA generativa</li>
-          </ul>
-
-          <div class="projeto-links">
-            <a class="botao" href="https://github.com/santisantos13/ligo-demo" target="_blank"
-              rel="noopener noreferrer">Ver no GitHub</a>
-          </div>
-
-          <a class="botao sem-seta" href="https://santisantos13.github.io/ligo-demo/" target="_blank"
-            rel="noopener noreferrer">Ver demo</a>
-        </article>
-      </div>
-
-      <div class="revelar">
-        <article class="projeto destaque">
-          <div class="projeto-texto">
-            <span class="selo"><strong>DESTAQUE</strong></span>
-            <h3>Agendamento Online - Brahiers Barbearia ✂️</h3>
-            <p>Sistema de agendamento feito para uma barbearia de verdade. O cliente escolhe o serviço, o dia e um
-              horário livre e a vaga fica reservada na hora. O barbeiro recebe um aviso no Telegram e gerencia agenda,
-              serviços, horários e folgas em um painel com login. Também adaptei o sistema para um lava-jato, o
-              Mirella's Detail's.</p>
-            <div class="projeto-links">
-              <a class="botao" href="https://github.com/santisantos13/sistema-agendamento" target="_blank"
-                rel="noopener noreferrer">Ver no GitHub</a>
-              <a class="botao" href="https://github.com/santisantos13/agendamento-mirellas" target="_blank"
-                rel="noopener noreferrer">Versão lava-jato</a>
+        <!-- Ficha de identificação: um "crachá" com os dados principais -->
+        <aside class="ficha" aria-label="Resumo do perfil">
+          <div class="ficha-topo">
+            <img src="assets/images/foto-perfil.webp" alt="Foto de Santhiago Figueiredo" class="ficha-foto"
+              width="360" height="360">
+            <div>
+              <p class="ficha-nome">Santhiago Figueiredo</p>
+              <p class="ficha-cargo">Desenvolvedor web em formação</p>
             </div>
           </div>
 
-          <ul class="tecnologias">
-            <li>JavaScript</li>
-            <li>HTML5</li>
-            <li>CSS</li>
-            <li>Supabase</li>
-            <li>SQL</li>
-          </ul>
-        </article>
-      </div>
+          <dl class="ficha-dados">
+            <div>
+              <dt>Formação</dt>
+              <dd>Técnico em ADS · Proz Educação</dd>
+            </div>
+            <div>
+              <dt>Foco</dt>
+              <dd>JavaScript, HTML, CSS · Python e SQL</dd>
+            </div>
+            <div>
+              <dt>Local</dt>
+              <dd>Contagem, MG · BH ou remoto</dd>
+            </div>
+            <div>
+              <dt>Busco</dt>
+              <dd>Estágio em desenvolvimento</dd>
+            </div>
+          </dl>
 
-      <div class="revelar">
-        <article class="projeto">
-          <div class="projeto-texto">
-            <h3>Automação de planilhas</h3>
-            <p>Uma ferramenta para automatizar planilhas do excel
-              utilizando python e pandas.</p>
+          <div class="ficha-indicadores">
+            <p><strong>Combinado!</strong><span>produto no ar</span></p>
+            <p><strong>LIGO!</strong><span>em desenvolvimento</span></p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===================== PROJETOS ===================== -->
+    <section id="projetos" class="secao">
+      <div class="container">
+
+        <header class="secao-cabecalho revelar">
+          <p class="rotulo">Projetos</p>
+          <h2 class="secao-titulo">O que venho construindo</h2>
+          <p class="secao-intro">
+            Do primeiro produto no ar aos projetos de estudo. Cada card mostra o problema, o que já funciona e como
+            foi feito.
+          </p>
+        </header>
+
+        <!-- ---------- 01 · COMBINADO! (destaque) ---------- -->
+        <article class="projeto-destaque revelar" aria-labelledby="titulo-combinado">
+          <div class="projeto-midia projeto-midia-dupla">
+            <img src="assets/images/projetos/combinado-painel.webp"
+              alt="Painel do Combinado! no computador: agenda do dia com o próximo cliente em destaque e calendário do mês"
+              width="1280" height="800" loading="lazy" class="midia-principal">
+            <img src="assets/images/projetos/combinado-agendamento.webp"
+              alt="Página de agendamento do Combinado! no celular, na etapa de escolher dia e horário livre"
+              width="390" height="844" loading="lazy" class="midia-celular">
+          </div>
+
+          <div class="projeto-corpo">
+            <div class="projeto-meta">
+              <span class="projeto-numero">01</span>
+              <span class="status status-ativo">No ar · em aquisição de clientes</span>
+            </div>
+
+            <h3 id="titulo-combinado" class="projeto-titulo">Combinado!</h3>
+            <p class="projeto-tipo">SaaS de agendamento online para negócios de hora marcada</p>
+
+            <p class="projeto-descricao">
+              Barbearias, salões e estúdios ainda marcam muitos horários por mensagem e ligação. O Combinado! dá a cada
+              negócio um link próprio: o cliente agenda em 4 passos, sem criar conta, e o dono acompanha tudo por um
+              painel que funciona como app no celular. Vendido por assinatura.
+            </p>
+
+            <ul class="lista-funcoes">
+              <li>Agendamento em 4 passos, mostrando só horários livres</li>
+              <li>Cancelamento pelo link da confirmação, até 2 horas antes</li>
+              <li>Painel com agenda do dia, próximo cliente e agendamento manual</li>
+              <li>Bloqueios, folgas, pausa de almoço e intervalo entre atendimentos</li>
+              <li>Histórico do cliente e marcação de realizado ou faltou</li>
+              <li>App instalável com notificação de novo agendamento</li>
+            </ul>
+
+            <details class="detalhes">
+              <summary>Como foi construído</summary>
+              <div class="detalhes-conteudo">
+                <p><strong>Regras no banco, não só na tela.</strong> A validação do agendamento (grade de horários,
+                  limite de 60 dias, limite por telefone e freio contra robôs) fica em uma função no PostgreSQL. Assim,
+                  quem tenta chamar a API direto não consegue pular as regras.</p>
+                <p><strong>Segurança em duas camadas.</strong> Políticas de acesso por linha (RLS) e permissões de
+                  tabela. Visitantes só conseguem agendar pela função; cada painel só vê os dados da própria loja.</p>
+                <p><strong>Cancelamento por token.</strong> Cada agendamento recebe um código aleatório (UUID). Só
+                  quem tem o link consegue cancelar, e a tabela nunca fica exposta ao público.</p>
+                <p><strong>Avisos em tempo real.</strong> Supabase Realtime atualiza o painel aberto, e uma Edge
+                  Function envia notificação push para o celular, mesmo com o app fechado.</p>
+                <p class="detalhes-nota">Desenvolvido com bastante apoio de IA generativa. Minha parte foi definir o
+                  produto e as regras de negócio, organizar o banco no Supabase e testar e revisar cada etapa.</p>
+              </div>
+            </details>
+
+            <ul class="tags" aria-label="Tecnologias">
+              <li>JavaScript</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Supabase</li>
+              <li>PostgreSQL</li>
+              <li>PWA</li>
+              <li>Cloudflare Pages</li>
+            </ul>
+
             <div class="projeto-links">
-              <a class="botao" href="https://github.com/santisantos13/automacao-planilhas" target="_blank"
-                rel="noopener noreferrer">Ver no GitHub</a>
+              <a class="link-acao" href="https://combinado.dev.br/?b=demo" target="_blank"
+                rel="noopener noreferrer">Ver demonstração</a>
+              <a class="link-acao link-secundario" href="https://combinado.dev.br" target="_blank"
+                rel="noopener noreferrer">Site do produto</a>
+              <span class="link-nota">Código privado (produto comercial)</span>
             </div>
           </div>
-
-          <ul class="tecnologias">
-            <li>Python</li>
-            <li>Pandas</li>
-            <li>Excel</li>
-          </ul>
         </article>
-      </div>
 
-      <div class="revelar">
-        <article class="projeto com-demo">
-          <div class="projeto-texto">
-            <h3>Gestor de Compra e vendas - Hot-Dog🌭</h3>
-            <p>Um gestor financeiro de compras e vendas de uma loja de cachorro-quente, feitas com HTML, CSS e
-              JavaScript puro, responsivas para PC e celular.</p>
+        <!-- ---------- 02 · LIGO! (destaque) ---------- -->
+        <article class="projeto-destaque projeto-destaque-invertido revelar" aria-labelledby="titulo-ligo">
+          <div class="projeto-midia">
+            <img src="assets/images/projetos/ligo-escolha.webp"
+              alt="Tela inicial da LIGO!, onde a pessoa escolhe entre oferecer serviços ou contratar um serviço"
+              width="1280" height="720" loading="lazy" class="midia-principal">
           </div>
 
-          <ul class="tecnologias">
-            <li>JavaScript</li>
-            <li>HTML5</li>
-            <li>CSS</li>
-            <li>IA generativa</li>
-          </ul>
+          <div class="projeto-corpo">
+            <div class="projeto-meta">
+              <span class="projeto-numero">02</span>
+              <span class="status status-andamento">Em desenvolvimento · demo com dados fictícios</span>
+            </div>
 
-          <div class="projeto-links">
-            <a class="botao" href="https://github.com/santisantos13/cachorro-quente-web" target="_blank"
-              rel="noopener noreferrer">Ver no GitHub</a>
-          </div>
+            <h3 id="titulo-ligo" class="projeto-titulo">LIGO!</h3>
+            <p class="projeto-tipo">Marketplace que conecta contratantes e prestadores de serviço</p>
 
-          <a class="botao sem-seta" href="https://santisantos13.github.io/cachorro-quente-web/" target="_blank"
-            rel="noopener noreferrer">Ver demo</a>
-        </article>
-      </div>
+            <p class="projeto-descricao">
+              Quem precisa de um serviço descreve o que busca; quem oferece mostra o que sabe fazer. Começa pela área
+              de tecnologia (sites, design, vídeo e conteúdo). Hoje é um front-end navegável: os formulários simulam o
+              envio e ainda não existe servidor nem banco de dados.
+            </p>
 
-      <div class="revelar">
-        <article class="projeto com-demo">
-          <div class="projeto-texto">
-            <h3>NexPlay - Home, Login e Cadastro</h3>
-            <p>Páginas de uma loja fictícia de games, feitas com HTML, CSS e JavaScript puro: home com banner, login e
-              cadastro, responsivas para PC e celular. O cadastro valida se as senhas são iguais. É só front-end, sem
-              servidor.</p>
-          </div>
+            <ul class="lista-funcoes">
+              <li>Escolha de perfil: contratar ou oferecer serviços</li>
+              <li>Busca por texto, várias categorias e cidade, com resultados na hora</li>
+              <li>Filtros guardados na URL, então o botão voltar funciona</li>
+              <li>Formulário para publicar uma solicitação de serviço</li>
+              <li>Telas de cadastro, login e recuperação de senha (só interface)</li>
+            </ul>
 
-          <ul class="tecnologias">
-            <li>HTML5</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-          </ul>
+            <details class="detalhes">
+              <summary>Como foi construído</summary>
+              <div class="detalhes-conteudo">
+                <p><strong>Dados separados da tela.</strong> Categorias, cidades e anúncios de exemplo ficam em um
+                  único arquivo (<code>dados.js</code>). Os outros scripts leem dele, então trocar o conteúdo não exige
+                  mexer na interface.</p>
+                <p><strong>Estado na URL.</strong> A busca usa <code>URLSearchParams</code> e a History API: cada
+                  filtro vira parte do endereço, que pode ser compartilhado e respeita o botão voltar.</p>
+                <p><strong>CSS por assunto.</strong> Um arquivo por parte da página (cabeçalho, anúncios, formulários),
+                  sem frameworks e sem etapa de build.</p>
+                <p class="detalhes-nota">Próximos passos planejados (ainda não implementados): back-end com Node.js e
+                  Express, banco PostgreSQL e login de verdade.</p>
+              </div>
+            </details>
 
-          <div class="projeto-links">
-            <a class="botao" href="https://github.com/santisantos13/sistema-cadastro" target="_blank"
-              rel="noopener noreferrer">Ver no GitHub</a>
-          </div>
+            <ul class="tags" aria-label="Tecnologias">
+              <li>JavaScript</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>UX responsivo</li>
+            </ul>
 
-          <a class="botao sem-seta" href="https://santisantos13.github.io/sistema-cadastro/cadastro.html"
-            target="_blank" rel="noopener noreferrer">Ver demo</a>
-        </article>
-      </div>
-
-      <div class="revelar">
-        <article class="projeto com-demo">
-          <div class="projeto-texto">
-            <h3>Lembrei! - Gerenciador de Tarefas</h3>
-            <p>Gerenciador de tarefas estilo kanban feito com HTML, CSS e JavaScript puro, com três colunas,
-              prioridade, prazo, busca e filtros. Os dados ficam salvos no navegador com localStorage.</p>
-          </div>
-
-          <ul class="tecnologias">
-            <li>JavaScript</li>
-            <li>HTML5</li>
-            <li>CSS</li>
-          </ul>
-
-          <div class="projeto-links">
-            <a class="botao" href="https://github.com/santisantos13/gerenciador-tarefas" target="_blank"
-              rel="noopener noreferrer">Ver no GitHub</a>
-          </div>
-
-          <a class="botao sem-seta" href="https://santisantos13.github.io/gerenciador-tarefas/" target="_blank"
-            rel="noopener noreferrer">Ver demo</a>
-        </article>
-      </div>
-
-      <div class="revelar">
-        <article class="projeto com-demo">
-          <div class="projeto-texto">
-            <h3>Sistema de Laboratório no Terminal</h3>
-            <p>Sistema desenvolvido em Java para gerenciar o agendamento de aulas praticas, controle de estoque,
-              preparacao de kits e checklists em laboratorios de enfermagem. O projeto foi elaborado como trabalho
-              academico, aplicando conceitos de engenharia de software, modelagem UML e programacao orientada a
-              objetos..</p>
-          </div>
-
-          <ul class="tecnologias">
-            <li>Java</li>
-          </ul>
-
-          <div class="projeto-links">
-            <a class="botao" href="https://github.com/santisantos13/Sistema-de-laboratorio-" target="_blank"
-              rel="noopener noreferrer">Ver no GitHub</a>
+            <div class="projeto-links">
+              <a class="link-acao" href="https://santisantos13.github.io/ligo-demo/" target="_blank"
+                rel="noopener noreferrer">Ver demonstração</a>
+              <a class="link-acao link-secundario" href="https://github.com/santisantos13/ligo-demo" target="_blank"
+                rel="noopener noreferrer">Código no GitHub</a>
+            </div>
           </div>
         </article>
-      </div>
 
-      <div class="revelar">
-        <article class="projeto com-demo">
-          <div class="projeto-texto">
-            <h3>Sistema de Estoque no Terminal</h3>
-            <p>Sistema simples de gerenciamento de estoque executado no terminal, desenvolvido em Python puro.</p>
-          </div>
+        <!-- ---------- 03 a 05 · GRADE COMPACTA ---------- -->
+        <div class="grade-projetos">
 
-          <ul class="tecnologias">
-            <li>Python</li>
+          <article class="projeto-card revelar" aria-labelledby="titulo-lembrei">
+            <div class="projeto-card-midia">
+              <img src="assets/images/projetos/lembrei.webp"
+                alt="Lembrei! com tarefas em post-its coloridos nas colunas A definir, Em andamento e Concluídas"
+                width="1280" height="800" loading="lazy">
+            </div>
+            <div class="projeto-card-corpo">
+              <div class="projeto-meta">
+                <span class="projeto-numero">03</span>
+                <span class="status status-andamento">Em desenvolvimento</span>
+              </div>
+              <h3 id="titulo-lembrei" class="projeto-card-titulo">Lembrei!</h3>
+              <p>
+                Gerenciador de tarefas estilo kanban, com cara de post-its. Criar, editar, mover entre colunas, definir
+                prioridade e prazo, buscar e filtrar. Tudo fica salvo no navegador.
+              </p>
+              <details class="detalhes detalhes-compacto">
+                <summary>Como foi construído</summary>
+                <div class="detalhes-conteudo">
+                  <p>"Os dados mandam, a tela só reflete": a lista de tarefas é a fonte da verdade, cada ação salva no
+                    <code>localStorage</code> e redesenha as colunas. Usa módulos ES, delegação de eventos e o
+                    elemento nativo <code>&lt;dialog&gt;</code> para o modal.</p>
+                </div>
+              </details>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>localStorage</li>
+              </ul>
+              <div class="projeto-links">
+                <a class="link-acao" href="https://santisantos13.github.io/gerenciador-tarefas/" target="_blank"
+                  rel="noopener noreferrer">Demo</a>
+                <a class="link-acao link-secundario" href="https://github.com/santisantos13/gerenciador-tarefas"
+                  target="_blank" rel="noopener noreferrer">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto-card revelar" aria-labelledby="titulo-gestor">
+            <div class="projeto-card-midia">
+              <img src="assets/images/projetos/gestor-vendas.webp"
+                alt="Gestão do Cachorro-Quente: resumo mensal com faturamento, gastos, lucro e gastos por categoria"
+                width="1280" height="800" loading="lazy">
+            </div>
+            <div class="projeto-card-corpo">
+              <div class="projeto-meta">
+                <span class="projeto-numero">04</span>
+                <span class="status status-publicado">Demo publicada</span>
+              </div>
+              <h3 id="titulo-gestor" class="projeto-card-titulo">Gestor de compras e vendas</h3>
+              <p>
+                Controle financeiro de um negócio de cachorro-quente: dias de venda, receitas e gastos por categoria,
+                lucro e resumos diário, semanal e mensal. Exporta CSV e faz backup em JSON.
+              </p>
+              <details class="detalhes detalhes-compacto">
+                <summary>Como foi construído</summary>
+                <div class="detalhes-conteudo">
+                  <p>Valores guardados em centavos (inteiros) para evitar erros de ponto flutuante. Os dados são
+                    validados ao ler e ao restaurar um backup, o texto digitado é escapado antes de ir para o HTML e as
+                    datas são montadas por partes para evitar problemas de fuso horário.</p>
+                </div>
+              </details>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>localStorage</li>
+              </ul>
+              <div class="projeto-links">
+                <a class="link-acao" href="https://santisantos13.github.io/cachorro-quente-web/" target="_blank"
+                  rel="noopener noreferrer">Demo</a>
+                <a class="link-acao link-secundario" href="https://github.com/santisantos13/cachorro-quente-web"
+                  target="_blank" rel="noopener noreferrer">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto-card revelar" aria-labelledby="titulo-laboratorio">
+            <!-- Visual provisório: saída real do programa no terminal.
+                 Para trocar por uma captura, substitua este bloco por <img>. -->
+            <div class="projeto-card-midia midia-terminal" role="img"
+              aria-label="Menu inicial do Sistema do Laboratório de Enfermagem, executado no terminal">
+              <div class="terminal-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+              <pre aria-hidden="true">========================================
+   SISTEMA DO LABORATORIO DE ENFERMAGEM
+========================================
+1 - Fazer Login
+2 - Cadastrar Novo Usuario
+0 - Sair
+Opcao: <span class="cursor">_</span></pre>
+            </div>
+            <div class="projeto-card-corpo">
+              <div class="projeto-meta">
+                <span class="projeto-numero">05</span>
+                <span class="status status-academico">Trabalho acadêmico em grupo</span>
+              </div>
+              <h3 id="titulo-laboratorio" class="projeto-card-titulo">Sistema de laboratório</h3>
+              <p>
+                Sistema em Java, no terminal, para laboratórios de enfermagem: agendamento de aulas práticas,
+                solicitação de kits, checklists e controle de estoque, com perfis de professor, equipe, coordenação e
+                aluno.
+              </p>
+              <details class="detalhes detalhes-compacto">
+                <summary>Como foi construído</summary>
+                <div class="detalhes-conteudo">
+                  <p>Modelado com UML e casos de uso, e organizado em camadas (<code>model</code>,
+                    <code>repository</code>, <code>service</code>). Implementa regras de negócio como antecedência
+                    mínima de 7 dias, bloqueio de horário duplicado, capacidade da sala e alerta de estoque mínimo.
+                    Feito em equipe de 5 pessoas; atuei no desenvolvimento e na documentação.</p>
+                </div>
+              </details>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Java</li>
+                <li>POO</li>
+                <li>UML</li>
+              </ul>
+              <div class="projeto-links">
+                <a class="link-acao link-secundario" href="https://github.com/santisantos13/Sistema-de-laboratorio-"
+                  target="_blank" rel="noopener noreferrer">Código</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- ---------- OUTROS PROJETOS ---------- -->
+        <div class="outros revelar">
+          <h3 class="outros-titulo">Outros projetos</h3>
+          <ul class="outros-lista">
+            <li>
+              <a href="https://github.com/santisantos13/automacao-planilhas" target="_blank" rel="noopener noreferrer">
+                <span class="outros-nome">Automação de relatório financeiro</span>
+                <span class="outros-desc">Lê uma planilha com uma aba por mês, trata dados inconsistentes e exporta
+                  um relatório consolidado.</span>
+                <span class="outros-tec">Python · pandas · openpyxl</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/santisantos13/python-stock-manager" target="_blank" rel="noopener noreferrer">
+                <span class="outros-nome">Gerenciador de estoque</span>
+                <span class="outros-desc">Aplicação de terminal com CRUD de produtos e validação das entradas.</span>
+                <span class="outros-tec">Python</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/santisantos13/sistema-cadastro" target="_blank" rel="noopener noreferrer">
+                <span class="outros-nome">NexPlay</span>
+                <span class="outros-desc">Home, login e cadastro de uma loja fictícia de games, só front-end.</span>
+                <span class="outros-tec">HTML · CSS · JavaScript</span>
+              </a>
+            </li>
           </ul>
+        </div>
 
-          <div class="projeto-links">
-            <a class="botao" href="https://github.com/santisantos13/python-stock-manager" target="_blank"
-              rel="noopener noreferrer">Ver no GitHub</a>
-          </div>
-        </article>
       </div>
-
-
     </section>
 
-    <section id="tecnologias" class="secao-tecnologias">
-      <h2 class="titulo-secao revelar">Tecnologias</h2>
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="secao secao-alternada">
+      <div class="container sobre-grade">
+        <header class="secao-cabecalho revelar">
+          <p class="rotulo">Sobre mim</p>
+          <h2 class="secao-titulo">Da logística para o desenvolvimento</h2>
+        </header>
 
-      <ul class="tec-grade revelar">
-        <li>Python</li>
-        <li>TKinter</li>
-        <li>Pandas</li>
-        <li>Excel</li>
-        <li>JavaScript</li>
-        <li>Java</li>
-        <li>SQL</li>
-        <li>Supabase</li>
-        <li>HTML5</li>
-        <li>CSS</li>
-        <li>Git</li>
-        <li>GitHub</li>
-        <li>IA generativa</li>
-
-      </ul>
+        <div class="sobre-texto revelar">
+          <p>
+            Trabalhei com logística em uma multinacional do setor de alimentos e, nesse período, tive certeza do que
+            queria: trabalhar com tecnologia. Hoje estudo Análise e Desenvolvimento de Sistemas e aprendo construindo
+            projetos próprios.
+          </p>
+          <p>
+            Gosto de transformar um problema concreto em um produto que alguém usa. Foi assim com a planilha dos meus
+            ganhos como motorista, que virou automação em Python, e com o Combinado!, que hoje está no ar.
+          </p>
+          <p>
+            Não consigo ficar parado: estou sempre estudando algo novo, aplicando no que construo e explicando o que
+            aprendi. Uso IA generativa como apoio, e testo e reviso cada parte do que publico.
+          </p>
+          <a href="historia.html" class="link-acao">Ler minha história completa</a>
+        </div>
+      </div>
     </section>
 
-    <!-- CONTATO -->
-    <section id="contato" class="secao-contato">
-      <h2 class="titulo-secao revelar">Contato</h2>
+    <!-- ===================== TRAJETÓRIA ===================== -->
+    <section id="trajetoria" class="secao">
+      <div class="container">
+        <header class="secao-cabecalho revelar">
+          <p class="rotulo">Trajetória</p>
+          <h2 class="secao-titulo">Formação e experiência</h2>
+        </header>
 
-      <ul class="contato-lista revelar">
-        <li>
-          <a href="mailto:santiagosantos2021@gmail.com" class="contato-item">
-            <span class="contato-icone">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <path d="M3 7l9 6 9-6"></path>
-              </svg>
-            </span>
-            <strong>E-mail</strong>
-          </a>
-        </li>
+        <div class="trajetoria-grade">
+          <div class="revelar">
+            <h3 class="linha-titulo">Formação</h3>
+            <ol class="linha-tempo">
+              <li>
+                <p class="linha-periodo">Em andamento · previsão 2028</p>
+                <p class="linha-cargo">Técnico em Análise e Desenvolvimento de Sistemas</p>
+                <p class="linha-local">Proz Educação</p>
+              </li>
+              <li>
+                <p class="linha-periodo">2016 – 2018</p>
+                <p class="linha-cargo">Técnico em Informática</p>
+                <p class="linha-local">Cedaspy, Contagem</p>
+              </li>
+              <li>
+                <p class="linha-periodo">Concluído em 2021</p>
+                <p class="linha-cargo">Ensino Médio</p>
+              </li>
+            </ol>
+          </div>
 
-        <li>
-          <a href="https://www.linkedin.com/in/santsantos" class="contato-item" target="_blank" rel="noopener">
-            <span class="contato-icone">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </span>
-            <strong>LinkedIn</strong>
-          </a>
-        </li>
+          <div class="revelar">
+            <h3 class="linha-titulo">Experiência</h3>
+            <ol class="linha-tempo">
+              <li>
+                <p class="linha-periodo">jul/2025 – atual</p>
+                <p class="linha-cargo">Motorista de aplicativo</p>
+                <p class="linha-local">Uber e 99 · autônomo</p>
+                <p class="linha-desc">Atendimento ao público e controle de ganhos, gastos e quilometragem, que deu
+                  origem ao projeto de automação em Python.</p>
+              </li>
+              <li>
+                <p class="linha-periodo">jun/2024 – jun/2025</p>
+                <p class="linha-cargo">Operador de Empilhadeira</p>
+                <p class="linha-local">Grupo Arcor</p>
+                <p class="linha-desc">Movimentação de cargas com atenção aos procedimentos de segurança.</p>
+              </li>
+              <li>
+                <p class="linha-periodo">mar/2023 – jun/2024</p>
+                <p class="linha-cargo">Auxiliar de Logística</p>
+                <p class="linha-local">Grupo Arcor</p>
+                <p class="linha-desc">Apoio às rotinas logísticas, com organização e cumprimento de processos e
+                  prazos.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
 
-        <li>
-          <a href="https://github.com/santisantos13" class="contato-item" target="_blank" rel="noopener">
-            <span class="contato-icone">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                </path>
+        <p class="aviso-busca revelar">
+          <span class="ponto-status" aria-hidden="true"></span>
+          Buscando estágio em desenvolvimento web ou de software, em Contagem, Betim, Belo Horizonte ou remoto.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== TECNOLOGIAS ===================== -->
+    <section id="tecnologias" class="secao secao-alternada">
+      <div class="container">
+        <header class="secao-cabecalho revelar">
+          <p class="rotulo">Tecnologias</p>
+          <h2 class="secao-titulo">Ferramentas que uso</h2>
+          <p class="secao-intro">
+            Sem porcentagens: só o que aparece nos meus projetos.
+            <span class="legenda"><span class="tag-exemplo tag-estudo">Em estudo</span> indica o que ainda estou
+              estudando.</span>
+          </p>
+        </header>
+
+        <div class="tec-grade">
+          <div class="tec-grupo revelar">
+            <h3 class="tec-titulo">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 9h18" />
               </svg>
-            </span>
-            <strong>GitHub</strong>
-          </a>
-        </li>
-      </ul>
+              Desenvolvimento web
+            </h3>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li class="tag-estudo">PWA</li>
+              <li>localStorage</li>
+              <li>Design responsivo</li>
+            </ul>
+          </div>
+
+          <div class="tec-grupo revelar">
+            <h3 class="tec-titulo">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 6l-6 6 6 6M16 6l6 6-6 6" />
+              </svg>
+              Linguagens
+            </h3>
+            <ul class="tags">
+              <li>JavaScript</li>
+              <li>Python</li>
+              <li class="tag-estudo">Java</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+
+          <div class="tec-grupo revelar">
+            <h3 class="tec-titulo">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+              </svg>
+              Banco de dados
+            </h3>
+            <ul class="tags">
+              <li>Supabase</li>
+              <li>PostgreSQL</li>
+              <li class="tag-estudo">SQLite</li>
+              <li class="tag-estudo">MySQL</li>
+            </ul>
+          </div>
+
+          <div class="tec-grupo revelar">
+            <h3 class="tec-titulo">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="6" cy="18" r="2.5" />
+                <circle cx="18" cy="9" r="2.5" />
+                <path d="M6 8.5v7M18 11.5c0 3-4 3.5-10 5" />
+              </svg>
+              Ferramentas e versionamento
+            </h3>
+            <ul class="tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>GitHub Pages</li>
+              <li>Cloudflare Pages</li>
+              <li>VS Code</li>
+              <li>IA generativa</li>
+            </ul>
+          </div>
+
+          <div class="tec-grupo revelar">
+            <h3 class="tec-titulo">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+              </svg>
+              Bibliotecas e dados
+            </h3>
+            <ul class="tags">
+              <li class="tag-estudo">pandas</li>
+              <li class="tag-estudo">openpyxl</li>
+              <li>Excel</li>
+              <li class="tag-estudo">Tkinter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao">
+      <div class="container">
+        <div class="contato-cartao revelar">
+          <div class="contato-texto">
+            <p class="rotulo rotulo-claro">Contato</p>
+            <h2 class="contato-titulo">Vamos conversar sobre uma oportunidade de estágio?</h2>
+            <p>Fale comigo por e-mail ou LinkedIn. O currículo completo está disponível em PDF.</p>
+          </div>
+
+          <div class="contato-acoes">
+            <a href="mailto:santiagosantos2021@gmail.com" class="botao botao-claro">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              santiagosantos2021@gmail.com
+            </a>
+            <a href="assets/docs/curriculo-santhiago-figueiredo.pdf" class="botao botao-contorno" download>
+              Baixar currículo (PDF)
+            </a>
+            <div class="contato-redes">
+              <a href="https://www.linkedin.com/in/santsantos" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/santisantos13" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>&copy; 2026 Santhiago Lopes - Todos os direitos reservados</p>
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p>&copy; <span data-ano>2026</span> Santhiago Figueiredo</p>
+      <p>Feito com HTML, CSS e JavaScript, sem frameworks.</p>
+    </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
