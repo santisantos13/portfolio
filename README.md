@@ -6,35 +6,35 @@ Meu portfólio pessoal, feito do zero com HTML, CSS e JavaScript, para apresenta
 
 ## O que tem no site
 
-- **Início:** apresentação, foco de estudo e botões de contato
-- **Projetos:** cards com descrição, tecnologias, código e demo de cada projeto
-- **Tecnologias:** o que já uso nos meus projetos
-- **Contato:** e-mail, LinkedIn e GitHub
-- **Sobre mim:** página separada (`historia.html`) com a minha história
-
-## Projetos em destaque
-
-- **Agendamento Online - Brahiers Barbearia:** agendamento real para uma barbearia, com painel do barbeiro e banco de dados no Supabase
-- **Ligo!:** demo de um marketplace que conecta clientes a profissionais
-- **Automação de planilhas:** script em Python com pandas que consolida planilhas e gera um relatório em Excel
+- **Início:** apresentação, ficha de identificação e botões de currículo e contato
+- **Projetos:** Combinado!, LIGO! e demais projetos, com captura de tela, funcionalidades, tecnologias e status
+- **Sobre mim:** resumo da transição da logística para o desenvolvimento (a história completa fica em `historia.html`)
+- **Trajetória:** formação e experiência profissional em linha do tempo
+- **Tecnologias:** organizadas por categoria, separando o que está em projetos do que está em estudo
+- **Contato:** e-mail, LinkedIn, GitHub e currículo em PDF
 
 ## Tecnologias
 
-- HTML5
-- CSS3 (Flexbox, Grid, media queries e animações)
-- JavaScript (IntersectionObserver para os blocos surgirem ao rolar a página)
+- HTML5 semântico
+- CSS3 (variáveis, Grid, Flexbox, media queries e `prefers-reduced-motion`)
+- JavaScript puro (menu no celular e animações de entrada com IntersectionObserver)
 
 ## Estrutura
 
 ```
 📦 portfolio
  ┣ 📄 index.html       → página principal
- ┣ 📄 historia.html    → página "Sobre mim"
+ ┣ 📄 historia.html    → página "Minha história"
  ┗ 📂 assets
-   ┣ 📂 css            → reset.css e style.css
+   ┣ 📂 css            → reset.css e style.css (comentado por seções)
    ┣ 📂 js             → main.js
-   ┗ 📂 images         → foto e ícones
+   ┣ 📂 docs           → currículo em PDF
+   ┗ 📂 images         → foto e capturas de tela em projetos/
 ```
+
+## Como trocar uma captura de tela
+
+Salve a nova imagem (de preferência `.webp`) em `assets/images/projetos/` e troque o `src` e o `alt` do card em `index.html`.
 
 ## Como rodar localmente
 
